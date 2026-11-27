@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Jadwal Centang 30 Hari</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky progress header, week tabs, one card per day with a tickable 75-minute plan */
+:root{--bg:#F4F6F9;--surface:#FFFFFF;--ink:#14213D;--muted:#5B6B82;--line:#DAE1EA;--accent:#1F5FBF;--accent-soft:#E4EDFB;--done:#16825A;--done-soft:#E2F4EB;--boss:#B4540A;--boss-soft:#FDEBDD;--head:'Space Grotesk','Inter',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1522;--surface:#162033;--ink:#E8EEF7;--muted:#98A6BC;--line:#26324A;--accent:#6EA2F5;--accent-soft:#1B2B49;--done:#4CC38A;--done-soft:#14332A;--boss:#F2A065;--boss-soft:#3A2616;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1522;--surface:#162033;--ink:#E8EEF7;--muted:#98A6BC;--line:#26324A;--accent:#6EA2F5;--accent-soft:#1B2B49;--done:#4CC38A;--done-soft:#14332A;--boss:#F2A065;--boss-soft:#3A2616;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+header{padding-block:24px 8px}
+h1{font-family:var(--head);font-size:28px;line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 16px}
+.overall{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.overall-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big{font-family:var(--head);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.small{color:var(--muted);font-size:13px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;width:0;background:var(--done);border-radius:99px;transition:width .25s}
+.status{margin-top:8px;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-block:16px 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tab{flex:1 0 auto;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.tab small{display:block;font-weight:400;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab[aria-selected="true"] small{color:#fff;opacity:.85}
+.tab:focus-visible,.item:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.weekdesc{color:var(--muted);margin:4px 0 14px}
+.days{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card.done{border-color:var(--done)}
+.chead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dnum{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);min-width:56px}
+.card.done .dnum{color:var(--done)}
+.ttl{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.cnt{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.card.done .cnt{color:var(--done);font-weight:600}
+.badge{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--boss-soft);color:var(--boss);border-radius:6px;padding:2px 7px;white-space:nowrap}
+ul{list-style:none;margin:0;padding:6px 8px 10px}
+.item{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.item:hover{background:var(--accent-soft)}
+.item input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;border:2px solid var(--muted);border-radius:7px;background:var(--surface);cursor:pointer;display:grid;place-content:center;margin:0}
+.item input:checked{background:var(--done);border-color:var(--done)}
+.item input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item .lbl{flex:1;min-width:0}
+.item input:checked ~ .lbl{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.lbl b{font-weight:500;display:block}
+.lbl span{display:block;font-size:12.5px;color:var(--muted)}
+.min{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.plan h2{font-family:var(--head);font-size:17px;margin:0 0 8px}
+.plan table{border-collapse:collapse;width:100%}
+.plan td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+.plan td:last-child{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+<div class="wrap">
+<header>
+<h1>Jadwal Centang 30 Hari</h1>
+<p class="sub">English Bootcamp. 75 menit per hari. Centang setiap kegiatan setelah selesai.</p>
+<div class="overall">
+<div class="overall-top"><div class="big" id="ov-count">0 / 0 tugas</div><div class="small" id="ov-days">0 dari 30 hari selesai</div></div>
+<div class="bar" role="progressbar" aria-label="Progres keseluruhan" aria-valuemin="0" aria-valuemax="100" id="ov-bar"><i id="ov-fill"></i></div>
+<div class="status" id="status">Memuat...</div>
+</div>
+</header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="weekdesc" id="weekdesc"></div>
+<main class="days" id="days"></main>
+<section class="plan">
+<h2>Rencana 75 menit per hari</h2>
+<table>
+<tr><td>Teori dan contoh</td><td>15 menit</td></tr>
+<tr><td>Frasa dan latihan</td><td>10 menit</td></tr>
+<tr><td>Misi Speaking (rekam)</td><td>20 menit</td></tr>
+<tr><td>Listening dan shadowing</td><td>15 menit</td></tr>
+<tr><td>Error Log</td><td>10 menit</td></tr>
+<tr><td>Jurnal 5 kalimat</td><td>5 menit</td></tr>
+</table>
+</section>
+</div>
+<script>
+const DAYS = [{"n":1,"w":1,"t":"Simple Present"},{"n":2,"w":1,"t":"Simple Present: Pertanyaan dan Negatif"},{"n":3,"w":1,"t":"Simple Past"},{"n":4,"w":1,"t":"Simple Past: Pertanyaan, Negatif, dan Penanda Waktu"},{"n":5,"w":1,"t":"Future: will vs going to"},{"n":6,"w":1,"t":"Present Perfect"},{"n":7,"w":1,"t":"REVIEW dan Speed: Gabungan 4 Tenses"},{"n":8,"w":2,"t":"Past Continuous"},{"n":9,"w":2,"t":"Past Simple + Past Continuous (when / while)"},{"n":10,"w":2,"t":"Modal Verbs: can, could, should, must, have to"},{"n":11,"w":2,"t":"would, might, may: Sopan, Tawaran, Kemungkinan"},{"n":12,"w":2,"t":"First Conditional"},{"n":13,"w":2,"t":"Second Conditional"},{"n":14,"w":2,"t":"Transition Words: Berbicara Mengalir"},{"n":15,"w":3,"t":"Passive Voice (Present dan Past)"},{"n":16,"w":3,"t":"Passive dalam Praktik"},{"n":17,"w":3,"t":"Phrasal Verbs Set 1: Kehidupan Sehari-hari"},{"n":18,"w":3,"t":"Phrasal Verbs Set 2: Kerja dan Sosial"},{"n":19,"w":3,"t":"Berpendapat Kuat, Setuju dan Tidak Setuju"},{"n":20,"w":3,"t":"Idiom Umum dan Menghadapi Pertanyaan Tak Terduga"},{"n":21,"w":3,"t":"REVIEW Minggu 1-3 dan Checkpoint Fluency"},{"n":22,"w":4,"t":"Present Perfect vs Simple Past dan Present Perfect Continuous"},{"n":23,"w":4,"t":"Bercerita di Bawah Tekanan Waktu"},{"n":24,"w":4,"t":"Register: Casual vs Professional"},{"n":25,"w":4,"t":"Bahasa Profesional: Rapat, Telepon, Wawancara"},{"n":26,"w":4,"t":"Eliminasi Kesalahan Berulang"},{"n":27,"w":4,"t":"Memahami Penutur Cepat: Connected Speech"},{"n":28,"w":4,"t":"Debat: Struktur dan Sanggahan"},{"n":29,"w":4,"t":"Percakapan Penuh: Mengalir dan Spontan"},{"n":30,"w":4,"t":"WISUDA: Penilaian Akhir dan Rencana 90 Hari"}];
+const WEEKS = {1:["Week 1","Foundation dan Speed"],2:["Week 2","Menghubungkan Ide dan Bercerita"],3:["Week 3","Nuansa, Opini, dan Fluency"],4:["Week 4","Tekanan Dunia Nyata dan Penguasaan"]};
+const BASE = [
+ ["Teori dan contoh","Baca teori, ucapkan semua contoh dengan keras",15],
+ ["Frasa dan latihan","Hafal 5 frasa, kerjakan 3 soal",10],
+ ["Misi Speaking","Rekam, dengarkan, rekam ulang",20],
+ ["Listening dan shadowing","Podcast atau YouTube, tirukan",15],
+ ["Error Log","Catat kesalahan, ucapkan versi benar 5 kali",10],
+ ["Jurnal 5 kalimat","Tulis memakai materi hari ini",5]
+];
+const BOSS = {7:"Boss Test 1: monolog 60 detik dan 20 pertanyaan kilat",14:"Boss Test 2: cerita 2 menit dengan 5 penyambung",21:"Boss Test 3: bicara bebas 3 menit",28:"Boss Test 4: debat 8 menit",30:"Final: bandingkan rekaman Day 1 dengan hari ini"};
+function itemsFor(n){const a=BASE.map((x,i)=>({id:"d"+n+"-"+(i+1),l:x[0],s:x[1],m:x[2]}));if(BOSS[n])a.push({id:"d"+n+"-b",l:BOSS[n].split(":")[0],s:BOSS[n].split(":")[1]?BOSS[n].split(":")[1].trim():"Rekam dan nilai dirimu",m:0});return a}
+let state={},week=1,ref=null,dirty=false,writing=false,timer=null,connected=false;
+const LS="bootcamp30-checks",LSW="bootcamp30-week";
+try{state=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){state={}}
+try{const w=parseInt(localStorage.getItem(LSW),10);if(w>=1&&w<=4)week=w}catch(e){}
+const $=id=>document.getElementById(id);
+function setStatus(t){$("status").textContent=t}
+function counts(list){let d=0,t=0;list.forEach(x=>itemsFor(x.n).forEach(i=>{t++;if(state[i.id])d++}));return [d,t]}
+function dayDone(n){const it=itemsFor(n);return it.every(i=>state[i.id])}
+function renderTabs(){const box=$("tabs");box.textContent="";[1,2,3,4].forEach(w=>{const [d,t]=counts(DAYS.filter(x=>x.w===w));const b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(w===week));b.append(WEEKS[w][0]);const s=document.createElement("small");s.textContent=d+" / "+t;b.append(s);b.onclick=()=>{week=w;try{localStorage.setItem(LSW,String(w))}catch(e){}render()};box.append(b)})}
+function renderOverall(){const [d,t]=counts(DAYS);$("ov-count").textContent=d+" / "+t+" tugas";const full=DAYS.filter(x=>dayDone(x.n)).length;$("ov-days").textContent=full+" dari 30 hari selesai";const p=t?Math.round(d/t*100):0;$("ov-fill").style.width=p+"%";$("ov-bar").setAttribute("aria-valuenow",String(p))}
+function renderDays(){$("weekdesc").textContent=WEEKS[week][0]+": "+WEEKS[week][1];const box=$("days");box.textContent="";DAYS.filter(x=>x.w===week).forEach(x=>{const it=itemsFor(x.n);const done=it.filter(i=>state[i.id]).length;const c=document.createElement("section");c.className="card"+(done===it.length?" done":"");const h=document.createElement("div");h.className="chead";const dn=document.createElement("div");dn.className="dnum";dn.textContent="Day "+x.n;const tt=document.createElement("div");tt.className="ttl";tt.textContent=x.t;h.append(dn,tt);if(BOSS[x.n]){const bg=document.createElement("span");bg.className="badge";bg.textContent=x.n===30?"Final":"Boss Test";h.append(bg)}const ct=document.createElement("div");ct.className="cnt";ct.textContent=done+"/"+it.length;h.append(ct);c.append(h);const ul=document.createElement("ul");it.forEach(i=>{const li=document.createElement("li");const lb=document.createElement("label");lb.className="item";const cb=document.createElement("input");cb.type="checkbox";cb.id=i.id;cb.checked=!!state[i.id];cb.onchange=()=>toggle(i.id,cb.checked);const tx=document.createElement("div");tx.className="lbl";const b=document.createElement("b");b.textContent=i.l;const sp=document.createElement("span");sp.textContent=i.s;tx.append(b,sp);lb.append(cb,tx);if(i.m){const m=document.createElement("div");m.className="min";m.textContent=i.m+" mnt";lb.append(m)}li.append(lb);ul.append(li)});c.append(ul);box.append(c)})}
+function render(){renderTabs();renderOverall();renderDays()}
+function persistLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+async function flush(){if(!ref||writing)return;writing=true;try{while(dirty){dirty=false;await ref.set({checks:state,updated:new Date().toISOString()})}setStatus("Tersimpan otomatis di akunmu.")}catch(e){setStatus("Gagal menyimpan ke akun. Tersimpan sementara di perangkat ini.")}writing=false}
+function toggle(id,v){if(v)state[id]=true;else delete state[id];persistLocal();renderTabs();renderOverall();const card=document.getElementById(id).closest(".card");const dayN=parseInt(id.slice(1),10);const it=itemsFor(dayN);const done=it.filter(i=>state[i.id]).length;card.classList.toggle("done",done===it.length);card.querySelector(".cnt").textContent=done+"/"+it.length;if(ref){dirty=true;setStatus("Menyimpan...");clearTimeout(timer);timer=setTimeout(flush,400)}}
+render();
+setStatus("Tersimpan di browser ini.");
+(async()=>{
+ try{
+  if(!window.claude||!window.claude.use)return;
+  const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+  const uid=user?await user.id():null;
+  if(!db||!uid)return;
+  const r=db.doc("data/users/"+uid+"/progress");
+  const t=setTimeout(()=>{if(!connected)setStatus("Belum tersambung ke akun. Centangmu tersimpan di perangkat ini.")},10000);
+  r.onSnapshot(snap=>{
+   if(!snap.metadata.fromCache){connected=true;clearTimeout(t)}
+   if(!ref&&!snap.metadata.fromCache){ref=r;setStatus("Tersimpan otomatis di akunmu.")}
+   if(dirty||writing)return;
+   if(snap.exists){const c=snap.data().checks;if(c&&typeof c==="object"){state=Object.assign({},c);persistLocal();render()}}
+   else if(Object.keys(state).length&&ref){dirty=true;flush()}
+  },()=>{setStatus("Penyimpanan akun tidak tersedia. Centangmu tersimpan di perangkat ini.")});
+ }catch(e){}
+})();
+</script>
+</body></html>
